@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détail d'un apprenant{% endblock %}
+
+{% block body %}
+
+    <h1>{{ apprenant.prenom }} {{ apprenant.nom }}</h1>
+    <h2>{{ apprenant.email }}</h2>
+
+
+    <div>
+        Statut : apprenant
+        Adresse : <div>
+            {{ apprenant.adresse }}<br>
+            {{ apprenant.ville }}
+            {{ apprenant.pays }}
+        </div>
+        Téléphone : {{ apprenant.tel }}
+    </div>
+
+    <div>
+        Date de naissance : {{ apprenant.dateNaissance }}
+        Sexe : {{ apprenant.sexe }}
+        Profession : {{ apprenant.metier }}
+        Salarié de la société : {{ apprenant.societe.raisonSociale }}
+    </div>
+
+    
+   
+{% endblock %}
+
+
+
+
+

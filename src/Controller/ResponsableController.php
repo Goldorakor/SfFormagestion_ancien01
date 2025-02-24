@@ -23,6 +23,67 @@ final class ResponsableController extends AbstractController
             'responsables' => $responsables,
         ]);
     }
+
+
+    
+
+    #[Route('/responsable/new', name: 'new_responsable')] // 'new_responsable' est un nom cohérent qui décrit bien la fonction
+    #[Route('/responsable/{id}/edit', name: 'edit_responsable')] // 'edit_responsable' est un nom cohérent qui décrit bien la fonction attendue
+    public function new_edit(Responsable $responsable = null, Request $request, EntityManagerInterface $entityManager): Response // pour ajouter un responsable à notre BDD
+    {
+        // 1. si pas de responsable, on crée un nouveau responsable (un objet responsable est bien créé ici) - s'il existe déjà, pas besoin de le créer
+        if(!$responsable) {
+            $responsable = new Responsable();
+        }
+
+        // 2. on crée le formulaire à partir de ResponsableType (on veut ce modèle là bien entendu)
+        $form = $this->createForm(ResponsableType::class, $responsable); // c'est bien la méthode createForm() qui permet de créer le formulaire
+
+        // 4. le traitement s'effectue ici ! si le formulaire soumis est correct, on fera l'insertion en BDD
+        $form->handleRequest($request);
+
+        // bloc qui concerne la soumission
+        if ($form->isSubmitted() && $form->isValid()) {
+            
+            $responsable = $form->getData(); // on récupère les données du formulaire dans notre objet responsable
+            
+            $entityManager->persist($responsable); // équivaut à la méthode prepare() en PDO
+
+            $entityManager->flush(); // équivaut à la méthode execute() en PDOStatement
+
+            // redirection vers la liste des responsables (si formulaire soumis et formulaire valide)
+            return $this->redirectToRoute('app_responsable');
+        }
+
+        // 3. on affiche le formulaire créé dans la page dédiée à cet affichage -> {{ form(formAddResponsable) }} --> affichage par défaut 
+        return $this->render('responsable/new.html.twig', [ // 'responsable/new.html.twig' -> vue dédiée à l'affichage du formulaire : on crée un nouveau fichier dans le dossier responsable
+            // 'form' => $form,  on fait passer une variable form qui prend la valeur $form
+            // on change le nom pour éviter toute ambiguité 'form' -> 'formAddResponsable' comme expliqué dans new.html.twig
+            'formAddResponsable' => $form,
+            'edit' => $responsable->getId() // comportement booléen
+        ]);
+    }
+
+
+
+    #[Route('/responsable/{id}/delete', name: 'delete_responsable')]
+    public function delete(Responsable $responsable, EntityManagerInterface $entityManager): Response
+    {
+        $entityManager->remove($responsable); // on enlève le responsable ciblé de la collection des responsables
+        $entityManager->flush(); // on effectue la requête SQL : DELETE FROM
+
+        return $this->redirectToRoute('app_responsable'); // après une suppression, on redirige vers la liste des responsables
+    }
+
+
+    
+    #[Route('/responsable/{id}', name: 'show_responsable')]
+    public function show(Responsable $responsable): Response
+    {
+        return $this->render('responsable/show.html.twig', [
+            'responsable' => $responsable,
+        ]);
+    }
 }
 
 

@@ -8,7 +8,10 @@
     <h2>Votre annuaire compte x sociétés répertoriées</h2>
 
     {% for societe in societes %}
-        {{ societe.raisonSociale }} {{ societe.email }} {{ societe.tel }} <br>
+    <a href="{{ path('show_societe', {'id' : societe.id}) }}">{{ societe.raisonSociale }} {{ societe.email }} {{ societe.tel }}</a>
+        <a class="btn btn-success" href="{{ path('edit_societe', {'id' : societe.id}) }}">M</a> {# bouton pour éditer la société #}
+        <a class="btn btn-danger" href="{{ path('delete_societe', {'id' : societe.id}) }}">X</a><br> {# bouton pour supprimer la société #}
     {% endfor %}
 
 {% endblock %}
+

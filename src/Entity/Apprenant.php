@@ -246,4 +246,25 @@ class Apprenant
     {
         return $this->prenom." ".$this->nom;
     }
+
+
+    /*
+    méthode __toString plus fournie
+    
+    public function __toString()
+    {
+        return $this->prenom." ".$this->nom." (".$this->getSociete()->getRaisonSociale().") ";
+    }
+    */
+
+
+    /*
+    méthode __toString plus fournie (à tester)
+    
+    public function __toString()
+    {
+        return $this->prenom." ".$this->nom." (".$this->societe->getRaisonSociale().") ";
+    }
+    */
+
 }

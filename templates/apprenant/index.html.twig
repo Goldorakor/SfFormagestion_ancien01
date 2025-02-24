@@ -8,7 +8,14 @@
     <h2>Votre annuaire compte x apprenants répertoriés</h2>
 
     {% for apprenant in apprenants %}
-    {{ apprenant.prenom }} {{ apprenant.nom }} {{ apprenant.email }} {{ apprenant.tel }} <br> {#   apprenant.societe.raisonSociale #}
+        <a href="{{ path('show_apprenant', {'id' : apprenant.id}) }}">{{ apprenant.prenom }} {{ apprenant.nom }} {{ apprenant.email }} {{ apprenant.tel }}</a> {#   apprenant.societe.raisonSociale #}
+        <a class="btn btn-success" href="{{ path('edit_apprenant', {'id' : apprenant.id}) }}">M</a> {# bouton pour éditer l'apprenant #}
+        <a class="btn btn-danger" href="{{ path('delete_apprenant', {'id' : apprenant.id}) }}">X</a> <br>{# bouton pour supprimer l'apprenant #}
     {% endfor %}
    
 {% endblock %}
+
+
+
+
+

@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détail d'un formateur{% endblock %}
+
+{% block body %}
+
+    <h1>{{ formateur.prenom }} {{ formateur.nom }}</h1>
+    <h2>{{ formateur.email }}</h2>
+
+
+    <div>
+        Statut : formateur {{ formateur.statut }}
+        Salarié de la société : {{ formateur.societe.raisonSociale }}
+    </div>
+
+    <div>
+        Téléphone : {{ formateur.tel }}
+        Sexe : {{ formateur.sexe }}
+    </div>
+
+    <h3>
+        Sessions à venir
+    </h3>
+
+
+
+    <h3>
+        Sessions en cours
+    </h3>
+
+
+
+    <h3>
+        Sessions terminées
+    </h3>
+
+  
+
+{% endblock %}
+
+
+
