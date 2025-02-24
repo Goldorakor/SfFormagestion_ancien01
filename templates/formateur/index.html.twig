@@ -8,8 +8,13 @@
     <h2>Votre annuaire compte x formateurs répertoriés</h2>
 
     {% for formateur in formateurs %}
-        <a href="{{ path('show_formateur', {'id' : formateur.id}) }}">{{ formateur.prenom }} {{ formateur.nom }} {{ formateur.email }} {{ formateur.tel }}</a> <br> {#   formateur.societe.raisonSociale #}
+        <a href="{{ path('show_formateur', {'id' : formateur.id}) }}">{{ formateur.prenom }} {{ formateur.nom | upper }} {{ formateur.email }} {{ formateur.tel }}</a> <br> {#   formateur.societe.raisonSociale #}
     {% endfor %}
+
+
+    <div>
+        <a href="{{ path('new_formateur') }}" class="btn btn-rose">Créer un formateur</a><br><br>
+    </div>
 
 {% endblock %}
 

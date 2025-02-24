@@ -4,7 +4,7 @@
 
 {% block body %}
 
-    <h1>{{ formateur.prenom }} {{ formateur.nom }}</h1>
+    <h1>{{ formateur.prenom }} {{ formateur.nom | upper }}</h1>
     <h2>{{ formateur.email }}</h2>
 
 
@@ -15,7 +15,7 @@
 
     <div>
         Téléphone : {{ formateur.tel }}
-        Sexe : {{ formateur.sexe }}
+        Sexe : {{ formateur.sexe | replace({'M': 'masculin', 'F': 'féminin'}) }}
     </div>
 
     <h3>
@@ -33,6 +33,14 @@
     <h3>
         Sessions terminées
     </h3>
+
+
+
+    <div>
+        <a class="btn btn-danger" href="{{ path('delete_formateur', {'id' : formateur.id}) }}">Supprimer</a> {# bouton pour supprimer le formateur' #}
+
+        <a class="btn btn-success" href="{{ path('edit_formateur', {'id' : formateur.id}) }}">Modifier</a> {# bouton pour éditer le formateur #}
+    </div>
 
   
 

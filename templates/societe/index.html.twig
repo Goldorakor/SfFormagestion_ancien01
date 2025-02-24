@@ -13,5 +13,9 @@
         <a class="btn btn-danger" href="{{ path('delete_societe', {'id' : societe.id}) }}">X</a><br> {# bouton pour supprimer la société #}
     {% endfor %}
 
+    <div>
+        <a href="{{ path('new_societe') }}" class="btn btn-rose">Créer une société</a><br><br>
+    </div>
+
 {% endblock %}
 

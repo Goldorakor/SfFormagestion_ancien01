@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détail d'une session{% endblock %}
+
+{% block body %}
+
+    <h1>{{ session.formation.nomFormation }}</h1>
+    <h2>du {{ session.dateDebut | date("d/m/Y") }} au {{ session.dateFin | date("d/m/Y") }}</h2>
+
+
+    <div>
+        Type : {{ session.formation.type }}<br>
+        Modalités : {{ session.formation.modalites }}<br>
+        Durée totale : {{ societe.numSiret }}<br>
+        Prix total : société<br>
+        Nb de places restantes : {{ societe.tel }}<br>
+    </div>
+
+    <div>
+        Référent pédagogique: <div>
+            {{ societe.adresseSiege }}<br>
+            {{ societe.codePostalSiege }} {{ societe.villeSiege }}<br>
+            {{ societe.paysSiege | upper }}
+        </div><br>
+        
+        Référent administratif : <div>
+            {{ societe.adresseFac }}<br>
+            {{ societe.codePostalFac }} {{ societe.villeFac }}<br>
+            {{ societe.paysFac | upper }}
+        </div> 
+    </div>
+
+    <h3>
+        Apprenants inscrits à la session :
+    </h3>
+
+    <h3>
+        Modules enseignés pendant la session : 
+    </h3>
+
+
+{% endblock %}
+

@@ -1,0 +1,70 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détail d'une société{% endblock %}
+
+{% block body %}
+
+    <h1>{{ societe.statutJuri | upper }} {{ societe.raisonSociale }}</h1>
+    <h2>{{ societe.email }}</h2>
+
+
+    <div>
+        Statut : société<br>
+        Téléphone : {{ societe.tel }}<br>
+        N° SIRET : {{ societe.numSiret }}
+    </div>
+
+    <div>
+        Adresse du siègle social: <div>
+            {{ societe.adresseSiege }}<br>
+            {{ societe.codePostalSiege }} {{ societe.villeSiege }}<br>
+            {{ societe.paysSiege | upper }}
+        </div><br>
+        
+        Adresse de facturation : <div>
+            {{ societe.adresseFac }}<br>
+            {{ societe.codePostalFac }} {{ societe.villeFac }}<br>
+            {{ societe.paysFac | upper }}
+        </div> 
+    </div>
+
+    <div>
+        Responsable légal : <div>
+            {{ .prenom }} {{ .nom | upper }}<br>
+            {{ .email }}<br>
+            {{ .tel }}
+        </div>
+    </div>
+
+    <div>
+        Responsable administratif : <div>
+            {{ .prenom }} {{ .nom | upper }}<br>
+            {{ .email }}<br>
+            {{ .tel }}
+        </div>
+    </div>
+
+    <div>
+        Responsable RH : <div>
+            {{ .prenom }} {{ .nom | upper }}<br>
+            {{ .email }}<br>
+            {{ .tel }}
+        </div>
+    </div>
+
+    <h3>Salariés de l'entreprise :</h3>
+
+
+
+
+    <div>
+        <a class="btn btn-danger" href="{{ path('delete_societe', {'id' : societe.id}) }}">Supprimer</a> {# bouton pour supprimer la société' #}
+
+        <a class="btn btn-success" href="{{ path('edit_societe', {'id' : societe.id}) }}">Modifier</a> {# bouton pour éditer la société #}
+    </div>
+
+
+
+
+{% endblock %}
+

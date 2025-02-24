@@ -4,7 +4,7 @@
 
 {% block body %}
 
-    <h1>{{ responsable.prenom }} {{ responsable.nom }}</h1>
+    <h1>{{ responsable.prenom }} {{ responsable.nom | upper }}</h1>
     <h2>{{ responsable.email }}</h2>
 
     <div>
@@ -14,7 +14,7 @@
 
     <div>
         Téléphone : {{ responsable.tel }}
-        Sexe : {{ responsable.sexe }}
+        Sexe : {{ responsable.sexe | replace({'M': 'masculin', 'F': 'féminin'}) }}
     </div>
 
     <h3>
@@ -27,9 +27,6 @@
 
         <a class="btn btn-success" href="{{ path('edit_responsable', {'id' : responsable.id}) }}">Modifier</a> {# bouton pour éditer le responsable #}
     </div>
-
-
-
 
 
 {% endblock %}

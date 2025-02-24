@@ -4,12 +4,17 @@
 
 {% block body %}
 
-    <h1>Sessions</h1>
-    <h2>Récapitulatif des sessions en cours de traitement</h2>
+    <h1 class="h1session">Sessions</h1>
+    <h2 class="h2session">Récapitulatif des sessions en cours de traitement</h2>
 
     {% for session in sessions %}
-    <a href="{{ path('show_session', {'id' : session.id}) }}">{{ session.titreSession }} nb actuel d'inscrit : {{ session.dateDebut | date("d-m-Y") }} {{ session.dateFin | date("d-m-Y") }} {{ session.formation.type }} {{ session.formation.modalites }} {{ session.nbPlaces }}</a> <br>
+    <a href="{{ path('show_session', {'id' : session.id}) }}">{{ session.titreSession }} nb actuel d'inscrit : {{ session.dateDebut | date("d/m/Y") }} {{ session.dateFin | date("d/m/Y") }} {{ session.formation.type }} {{ session.formation.modalites }} {{ session.nbPlaces }}</a> <br>
     {% endfor %}
+
+
+    <div>
+        <a href="{{ path('new_session') }}" class="btn btn-rose">Créer une session</a><br><br>
+    </div>
 
 {% endblock %}
 
