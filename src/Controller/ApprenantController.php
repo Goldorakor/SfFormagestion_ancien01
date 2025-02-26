@@ -117,6 +117,4 @@ final class ApprenantController extends AbstractController
 
 
 
-
-
 // fetching : parcours de la BDD

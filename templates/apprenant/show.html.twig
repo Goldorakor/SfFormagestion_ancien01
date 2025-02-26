@@ -15,7 +15,7 @@
             {{ apprenant.codePostal }} {{ apprenant.ville }}<br>
             {{ apprenant.pays | upper }}
         </div>
-        Téléphone : {{ apprenant.tel }}
+        Téléphone :{% if apprenant.tel %} {{ apprenant.tel }}{% else %} numéro non renseigné{% endif %}
     </div>
 
     <div>
@@ -35,6 +35,8 @@
     
    
 {% endblock %}
+
+ 
 
 
 

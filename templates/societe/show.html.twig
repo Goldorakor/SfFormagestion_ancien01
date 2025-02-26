@@ -28,6 +28,7 @@
         </div> 
     </div>
 
+    {#
     <div>
         Responsable légal : <div>
             {{ .prenom }} {{ .nom | upper }}<br>
@@ -51,8 +52,69 @@
             {{ .tel }}
         </div>
     </div>
+    #}
 
     <h3>Salariés de l'entreprise :</h3>
+
+
+    {# on peut avoir nos 3 conditions puisque en réalité, une société possède soit des apprenants, soit des formateurs, soit personne mais jamais des formateurs et des apprenants mélangés #}
+    
+    {% if societe.apprenants | length > 0 %}
+
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>
+                        Salarié
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for apprenant in societe.apprenants %}
+                    <tr>
+                        <td>
+                            <a href="{{ path('show_apprenant', {'id' : apprenant.id}) }}">{{ apprenant }}</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+
+
+    {% elseif societe.formateurs | length > 0 %}
+
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>
+                        Salarié
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for formateur in societe.formateurs %}
+                    <tr>
+                        <td>
+                            <a href="{{ path('show_formateur', {'id' : formateur.id}) }}">{{ formateur }}</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+   
+    
+    {% else %}
+
+        <p>Aucun employé dans cette entreprise.</p>
+        
+    {% endif %}
+
+
+
+    
+
+
 
 
 
