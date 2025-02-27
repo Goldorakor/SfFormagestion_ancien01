@@ -263,6 +263,64 @@ class Session
         return $this;
     }
 
+
+    // cette méthode permet d'obtenir le prix total payé par tous les apprenants inscrits à une session.
+    // il existe aussi un moyen d'obtenir le prix total directement dans la vue (voir mon commentaire dans la vue de détails de session)
+    public function getTotalPrice(): string
+    {
+        $somme = 0;
+    
+        foreach ($this->inscriptions as $inscription) {
+            $somme += $inscription->getPrix(); 
+        }
+
+        return $somme." euros";
+    }
+
+
+    // cette méthode permet de passer d'une durée exprimée en minutes à une durée exprimée en heures et en minutes :
+    // $hours est le quotient de la division (intdiv) et $minutes est le reste de la division (% = opérateur modulo)
+    // sprintf() est une fonction qui formate une chaîne de caractères : "%d" est un espace réservé qui sera remplacé par un nombre entier et justement les valeurs de $hours et $minutes sont insérées dans ces espaces réservés, dans l'ordre où elles apparaissent après la chaîne.
+    /*
+    public function getFormattedDuration(): string
+    {
+        $hours = intdiv($this->dureeTotale, 60);
+        $minutes = $this->dureeTotale % 60;
+
+        if ($hours > 0 && $minutes > 0) {
+            return sprintf("%d heures et %d minutes", $hours, $minutes);
+        } elseif ($hours > 0) {
+            return sprintf("%d heures", $hours);
+        } else {
+            return sprintf("%d minutes", $minutes);
+        }
+    }
+    */
+
+
+    public function getFormattedDuration(): string
+    {
+        $somme = 0;
+    
+        foreach ($this->planifications as $planification) {
+            $somme += $planification->getDuree();
+        }
+
+        $hours = intdiv($somme, 60);
+        $minutes = $somme % 60;
+
+        // return sprintf("%d heures et %d minutes", $hours, $minutes); -> affiche " x heures et 0 minutes" -> avec des conditions, on évite le souci.
+        if ($hours > 0 && $minutes > 0) {
+            return sprintf("%d heures et %d minutes", $hours, $minutes);
+        } elseif ($hours > 0) {
+            return sprintf("%d heures", $hours);
+        } else {
+            return sprintf("%d minutes", $minutes);
+        }
+
+    }
+
+
     public function __toString()
     {
         return $this->titreSession;

@@ -11,9 +11,9 @@
     <div>
         Type : {{ session.formation.type }}<br>
         Modalités : {{ session.formation.modalites }}<br>
-        Durée totale : <br>
-        Prix total : <br>
-        Nb de places restantes : <br>
+        Durée totale : {{ session.formattedDuration }}<br>
+        Prix total : {{ session.totalPrice }}<br>{# autre méthode possible : {% set somme = 0 %} {% for inscription in session.inscriptions %}{% set somme = somme + inscription.prix %}{% endfor %}{{ somme }} euros<br> #}
+        Nb de places restantes : {{ session.nbPlaces  -  session.inscriptions | length }}<br>
     </div>
 
 
@@ -69,4 +69,6 @@
 {% endblock %}
 
 
-
+ {#
+public function getFormattedDuration()
+#}
