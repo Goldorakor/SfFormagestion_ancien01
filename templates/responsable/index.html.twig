@@ -5,12 +5,14 @@
 {% block body %}
 
     <h1>Liste des responsables</h1>
-    <h2>Votre annuaire compte x intervenants répertoriés</h2>
+    <h2>Votre annuaire compte {{ responsables | length }} intervenants répertoriés</h2>
 
     {% for responsable in responsables %}
+
         <a href="{{ path('show_responsable', {'id' : responsable.id}) }}">{{ responsable.prenom }} {{ responsable.nom | upper }} {{ responsable.email }} {{ responsable.tel }}</a>
-        <a class="btn btn-success" href="{{ path('edit_responsable', {'id' : responsable.id}) }}">M</a> {# bouton pour éditer le responsable #}
-        <a class="btn btn-danger" href="{{ path('delete_responsable', {'id' : responsable.id}) }}">X</a><br> {# bouton pour supprimer le responsable #}
+        <a class="btn btn-gris" href="{{ path('edit_responsable', {'id' : responsable.id}) }}">M</a> {# bouton pour éditer le responsable #}
+        <a class="btn btn-gris" href="{{ path('delete_responsable', {'id' : responsable.id}) }}">X</a><br> {# bouton pour supprimer le responsable #}
+        
     {% endfor %}
 
 

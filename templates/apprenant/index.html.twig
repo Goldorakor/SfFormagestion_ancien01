@@ -5,23 +5,41 @@
 {% block body %}
 
     <h1>Liste des apprenants</h1>
-    <h2>Votre annuaire compte x apprenants répertoriés</h2>
+    <h2>Votre annuaire compte {{ apprenants | length }} apprenants répertoriés</h2>
 
     {% for apprenant in apprenants %}
-        <a href="{{ path('show_apprenant', {'id' : apprenant.id}) }}">{{ apprenant.prenom }} {{ apprenant.nom | upper }} {{ apprenant.email }} {{ apprenant.tel }}</a> {#   apprenant.societe.raisonSociale #}
-        <a class="btn btn-success" href="{{ path('edit_apprenant', {'id' : apprenant.id}) }}">M</a> {# bouton pour éditer l'apprenant #}
-        <a class="btn btn-danger" href="{{ path('delete_apprenant', {'id' : apprenant.id}) }}">X</a> <br>{# bouton pour supprimer l'apprenant #}
+
+        <a href="{{ path('show_apprenant', {'id' : apprenant.id}) }}">{{ apprenant.prenom }} {{ apprenant.nom | upper }} {{ apprenant.email }} {{ apprenant.tel }}{% if apprenant.societe is not null %} {{ apprenant.societe.raisonSociale }}{% else %} -{% endif %}</a>
+        <a class="btn btn-gris" href="{{ path('edit_apprenant', {'id' : apprenant.id}) }}">M</a> {# bouton pour éditer l'apprenant #}
+        <a class="btn btn-gris" href="{{ path('delete_apprenant', {'id' : apprenant.id}) }}">X</a> <br>{# bouton pour supprimer l'apprenant #}
+        
     {% endfor %}
 
 
     <div>
         <a href="{{ path('new_apprenant') }}" class="btn btn-rose">Créer un apprenant</a><br><br>
     </div>
-
-
-
    
 {% endblock %}
+
+
+{# 
+{{ apprenants | length }} équivalent à ce qui suit :
+Dans le contrôleur ApprenantController.php, on passe le nombre total d'apprenants au template :
+#[Route('/apprenants', name: 'liste_apprenants')]
+public function index(ApprenantRepository $apprenantRepository): Response
+{
+    $totalApprenants = $apprenantRepository->countApprenants();
+
+    return $this->render('apprenant/index.html.twig', [
+        'apprenants' => $apprenantRepository->findAll(),
+        'totalApprenants' => $totalApprenants
+    ]);
+}
+
+Dans le fichier index.html.twig qui affiche la liste des apprenants, on ajoute ceci :
+<h2>Nombre total d'apprenants : {{ totalApprenants }}</h2>
+#}
 
 
 

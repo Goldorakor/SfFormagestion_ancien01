@@ -58,9 +58,11 @@
 
 
     <div>
-        <a class="btn btn-danger" href="{{ path('delete_societe', {'id' : societe.id}) }}">Supprimer</a> {# bouton pour supprimer la société' #}
+        <a class="btn btn-rose" href="{{ path('delete_societe', {'id' : societe.id}) }}">Supprimer</a> {# bouton pour supprimer la société' #}
 
-        <a class="btn btn-success" href="{{ path('edit_societe', {'id' : societe.id}) }}">Modifier</a> {# bouton pour éditer la société #}
+        <a class="btn btn-rose" href="{{ path('edit_societe', {'id' : societe.id}) }}">Modifier</a> {# bouton pour éditer la société #}
+
+        <a class="btn btn-rose" href="{{ path('app_societe') }}">Quitter</a> {# bouton pour retourner à la liste des sociétés #}
     </div>
 
 

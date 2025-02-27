@@ -21,11 +21,21 @@
         Responsabilités
     </h3>
 
+    {#
+    {% for responsabilite in responsable.responsabilites %}
+
+        <a href="{{ path('show_responsable', {'id' : responsable.id}) }}">{{ apprenant.prenom }} {{ apprenant.nom }} {{ apprenant.email }} {{ apprenant.tel }}{% if apprenant.societe is not null %} {{ apprenant.societe.raisonSociale }}{% else %} -{% endif %}</a><br>
+        
+    {% endfor %}
+    #}
+
 
     <div>
-        <a class="btn btn-danger" href="{{ path('delete_responsable', {'id' : responsable.id}) }}">Supprimer</a> {# bouton pour supprimer le responsable #}
+        <a class="btn btn-rose" href="{{ path('delete_responsable', {'id' : responsable.id}) }}">Supprimer</a> {# bouton pour supprimer le responsable #}
 
-        <a class="btn btn-success" href="{{ path('edit_responsable', {'id' : responsable.id}) }}">Modifier</a> {# bouton pour éditer le responsable #}
+        <a class="btn btn-rose" href="{{ path('edit_responsable', {'id' : responsable.id}) }}">Modifier</a> {# bouton pour éditer le responsable #}
+
+        <a class="btn btn-rose" href="{{ path('app_responsable') }}">Quitter</a> {# bouton pour retourner à la liste des responsables #}
     </div>
 
 

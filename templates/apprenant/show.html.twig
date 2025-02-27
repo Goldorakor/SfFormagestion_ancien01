@@ -22,19 +22,24 @@
         Date de naissance : {{ apprenant.dateNaissance | date("d/m/Y") }}<br>
         Sexe : {{ apprenant.sexe | replace({'M': 'masculin', 'F': 'féminin'}) }}<br>
         Profession : {{ apprenant.metier }}<br>
-        {% if apprenant.sexe == 'F' %}Salariée{% else %}Salarié{% endif %} de la société : {{ apprenant.societe.raisonSociale }}
+        {% if apprenant.sexe == 'F' %}Salariée{% else %}Salarié{% endif %} de la société :{% if apprenant.societe is not null %} {{ apprenant.societe.raisonSociale }}{% else %} non renseigné ou statut de particulier{% endif %}
     </div>
 
 
     <div>
-        <a class="btn btn-danger" href="{{ path('delete_apprenant', {'id' : apprenant.id}) }}">Supprimer</a> {# bouton pour supprimer l'apprenant' #}
+        <a class="btn btn-rose" href="{{ path('delete_apprenant', {'id' : apprenant.id}) }}">Supprimer</a> {# bouton pour supprimer l'apprenant' #}
 
-        <a class="btn btn-success" href="{{ path('edit_apprenant', {'id' : apprenant.id}) }}">Modifier</a> {# bouton pour éditer l'apprenant #}
+        <a class="btn btn-rose" href="{{ path('edit_apprenant', {'id' : apprenant.id}) }}">Modifier</a> {# bouton pour éditer l'apprenant #}
+
+        <a class="btn btn-rose" href="{{ path('app_apprenant') }}">Quitter</a> {# bouton pour retourner à la liste des apprenants #}
     </div>
 
     
    
 {% endblock %}
+
+'app_apprenant'
+
 
 
 

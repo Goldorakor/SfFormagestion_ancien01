@@ -9,8 +9,8 @@
 
 
     <div>
-        Statut : formateur {{ formateur.statut }}
-        Salarié de la société : {{ formateur.societe.raisonSociale }}
+        Statut : {% if formateur.sexe == 'F' %}formatrice {{ formateur.statut }}e{% else %}formateur {{ formateur.statut }}{% endif %}<br>
+        {% if formateur.statut == 'salarié' %}{% if formateur.sexe == 'F' %}Salariée{% else %}Salarié{% endif %} de la société :{% if formateur.societe is not null %} {{ formateur.societe.raisonSociale }}{% else %} Forma'Toque{% endif %}{% endif %}
     </div>
 
     <div>
@@ -37,9 +37,11 @@
 
 
     <div>
-        <a class="btn btn-danger" href="{{ path('delete_formateur', {'id' : formateur.id}) }}">Supprimer</a> {# bouton pour supprimer le formateur' #}
+        <a class="btn btn-rose" href="{{ path('delete_formateur', {'id' : formateur.id}) }}">Supprimer</a> {# bouton pour supprimer le formateur' #}
 
-        <a class="btn btn-success" href="{{ path('edit_formateur', {'id' : formateur.id}) }}">Modifier</a> {# bouton pour éditer le formateur #}
+        <a class="btn btn-rose" href="{{ path('edit_formateur', {'id' : formateur.id}) }}">Modifier</a> {# bouton pour éditer le formateur #}
+
+        <a class="btn btn-rose" href="{{ path('app_formateur') }}">Quitter</a> {# bouton pour retourner à la liste des formateurs #}
     </div>
 
   

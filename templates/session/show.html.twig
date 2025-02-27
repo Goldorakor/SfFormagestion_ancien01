@@ -11,11 +11,12 @@
     <div>
         Type : {{ session.formation.type }}<br>
         Modalités : {{ session.formation.modalites }}<br>
-        Durée totale : {{ societe.numSiret }}<br>
-        Prix total : société<br>
-        Nb de places restantes : {{ societe.tel }}<br>
+        Durée totale : <br>
+        Prix total : <br>
+        Nb de places restantes : <br>
     </div>
 
+    {#
     <div>
         Référent pédagogique: <div>
             {{ societe.adresseSiege }}<br>
@@ -29,14 +30,38 @@
             {{ societe.paysFac | upper }}
         </div> 
     </div>
+    #}
 
     <h3>
         Apprenants inscrits à la session :
     </h3>
 
+    {% for inscription in session.inscriptions %}
+
+        <a href="{{ path('show_apprenant', {'id' : inscription.apprenant.id}) }}">{{ inscription.apprenant.prenom }} {{ inscription.apprenant.nom }} {{ inscription.apprenant.email }} {{ inscription.apprenant.tel }}{% if inscription.apprenant.societe is not null %} {{ inscription.apprenant.societe.raisonSociale }}{% else %} -{% endif %}</a><br>
+        
+    {% endfor %}
+
+
+
     <h3>
         Modules enseignés pendant la session : 
     </h3>
+
+    {% for planification in session.planifications %}
+
+        <a href="{{ path('show_module', {'id' : planification.module.id}) }}">{{ planification.module.nomModule }} {{ planification.module.description }} {{ planification.duree }} de {{ planification.dateDebut | date("d/m/Y") }} à {{ planification.dateFin | date("d/m/Y") }}</a><br>
+        
+    {% endfor %}
+
+
+    <div>
+        <a class="btn btn-rose" href="{{ path('delete_session', {'id' : session.id}) }}">Supprimer</a> {# bouton pour supprimer la session #}
+
+        <a class="btn btn-rose" href="{{ path('edit_session', {'id' : session.id}) }}">Modifier</a> {# bouton pour éditer la session #}
+
+        <a class="btn btn-rose" href="{{ path('app_session') }}">Quitter</a> {# bouton pour retourner à la liste des sessions #}
+    </div>
 
 
 {% endblock %}
