@@ -30,14 +30,23 @@
             {{ societe.codePostalFac }} {{ societe.villeFac }}<br>
             {{ societe.paysFac | upper }}
         </div> 
-    </div>
+    </div> {{ encadrement.type_referent }}
     #}
+
+    <h3>
+        Formateurs référents de la session :  
+    </h3>
+
+    {% for encadrement in session.encadrements %}
+
+        <a href="{{ path('show_formateur', {'id' : encadrement.formateur.id}) }}">référent {{ encadrement.typeReferent }}<br>{{ encadrement.formateur.prenom }} {{ encadrement.formateur.nom }} {{ encadrement.formateur.email }} {{ encadrement.formateur.tel }}</a><br>
+        
+    {% endfor %}
 
 
     <h3>
         Apprenants inscrits à la session :  
     </h3>
-
 
     {% for inscription in session.inscriptions %}
 
@@ -52,7 +61,7 @@
 
     {% for planification in session.planifications %}
 
-        <a href="{{ path('show_module', {'id' : planification.module.id}) }}">{{ planification.module.nomModule }} {{ planification.module.description }} {{ planification.duree }} de {{ planification.dateDebut | date("d/m/Y") }} à {{ planification.dateFin | date("d/m/Y") }}</a><br>
+        <a href="{{ path('show_module', {'id' : planification.module.id}) }}">{{ planification.module.nomModule }} {{ planification.module.description }} Durée : {{ planification.formattedDuration02 }} du {{ planification.dateDebut | date("d/m/Y") }} à {{ planification.dateDebut | date("H:i") }} au {{ planification.dateFin | date("d/m/Y") }} à {{ planification.dateFin | date("H:i") }}</a><br>
         
     {% endfor %}
 
