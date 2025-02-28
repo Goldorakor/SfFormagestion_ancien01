@@ -6,18 +6,22 @@ use App\Entity\Responsable;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\Form\Extension\Core\Type\EmailType;
+use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 
 class ResponsableType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('nom')
-            ->add('prenom')
-            ->add('sexe')
-            ->add('tel')
-            ->add('email')
-            ->add('fonction')
+            ->add('nom', TextType::class)
+            ->add('prenom', TextType::class)
+            ->add('sexe', TextType::class)
+            ->add('tel', TextType::class)
+            ->add('email', EmailType::class)
+            ->add('fonction', TextType::class)
+            ->add('valider', SubmitType::class)
         ;
     }
 

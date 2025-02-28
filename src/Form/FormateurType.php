@@ -2,28 +2,32 @@
 
 namespace App\Form;
 
-use App\Entity\Formateur;
 use App\Entity\Societe;
-use Symfony\Bridge\Doctrine\Form\Type\EntityType;
+use App\Entity\Formateur;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\Form\Extension\Core\Type\EmailType;
+use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 
 class FormateurType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('nom')
-            ->add('prenom')
-            ->add('sexe')
-            ->add('tel')
-            ->add('email')
-            ->add('statut')
+            ->add('nom', TextType::class)
+            ->add('prenom', TextType::class)
+            ->add('sexe', TextType::class)
+            ->add('tel', TextType::class)
+            ->add('email', EmailType::class)
+            ->add('statut', TextType::class)
             ->add('societe', EntityType::class, [
                 'class' => Societe::class,
                 'choice_label' => 'id',
             ])
+            ->add('valider', SubmitType::class)
         ;
     }
 

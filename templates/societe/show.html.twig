@@ -12,7 +12,7 @@
         Statut : société<br>
         Téléphone : {{ societe.tel }}<br>
         N° SIRET : {{ societe.numSiret }}
-    </div>
+    </div><br>
 
     <div>
         Adresse du siègle social: <div>
@@ -54,6 +54,19 @@
     </div>
     #}
 
+    <h3>
+        Responsables de l'entreprise :  
+    </h3>
+
+    {% for responsabilite in societe.responsabilites %}
+
+    responsable {{ responsabilite.typeResponsable }}<br>
+    <a href="{{ path('show_responsable', {'id' : responsabilite.responsable.id}) }}">{{ responsabilite.responsable.prenom }} {{ responsabilite.responsable.nom }} </a><br>
+    {{ responsabilite.responsable.email }}<br>
+    {{ responsabilite.responsable.tel }}<br>
+        
+    {% endfor %}
+
     <h3>Salariés de l'entreprise :</h3>
 
 
@@ -61,61 +74,25 @@
     
     {% if societe.apprenants | length > 0 %}
 
-        <table class="table table-striped">
-            <thead>
-                <tr>
-                    <th>
-                        Salarié
-                    </th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for apprenant in societe.apprenants %}
-                    <tr>
-                        <td>
-                            <a href="{{ path('show_apprenant', {'id' : apprenant.id}) }}">{{ apprenant }}</a>
-                        </td>
-                    </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+        {% for apprenant in societe.apprenants %}
 
+            <a href="{{ path('show_apprenant', {'id' : apprenant.id}) }}">{{ apprenant.prenom }} {{ apprenant.nom }} {{ apprenant.email }} {{ apprenant.tel }}</a> <br> 
 
+        {% endfor %}
 
     {% elseif societe.formateurs | length > 0 %}
-
-        <table class="table table-striped">
-            <thead>
-                <tr>
-                    <th>
-                        Salarié
-                    </th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for formateur in societe.formateurs %}
-                    <tr>
-                        <td>
-                            <a href="{{ path('show_formateur', {'id' : formateur.id}) }}">{{ formateur }}</a>
-                        </td>
-                    </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-   
+         
+        {% for formateur in societe.formateurs %}
+                  
+             <a href="{{ path('show_formateur', {'id' : formateur.id}) }}">{{ formateur.prenom }} {{ formateur.nom }} {{ formateur.email }} {{ formateur.tel }}</a><br>
+                       
+        {% endfor %}
     
     {% else %}
 
-        <p>Aucun employé dans cette entreprise.</p>
+        <div>Aucun employé dans cette entreprise.</div>
         
     {% endif %}
-
-
-
-    
-
-
-
 
 
 
@@ -131,4 +108,6 @@
 
 
 {% endblock %}
+
+
 

@@ -2,35 +2,40 @@
 
 namespace App\Form;
 
-use App\Entity\Apprenant;
 use App\Entity\Societe;
-use Symfony\Bridge\Doctrine\Form\Type\EntityType;
+use App\Entity\Apprenant;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Form\Extension\Core\Type\DateType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\Form\Extension\Core\Type\EmailType;
+use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 
 class ApprenantType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('nom')
-            ->add('prenom')
-            ->add('sexe')
-            ->add('adresse')
-            ->add('codePostal')
-            ->add('ville')
-            ->add('pays')
-            ->add('tel')
-            ->add('email')
-            ->add('dateNaissance', null, [
+            ->add('nom', TextType::class)
+            ->add('prenom', TextType::class)
+            ->add('sexe', TextType::class)
+            ->add('adresse', TextType::class)
+            ->add('codePostal', TextType::class)
+            ->add('ville', TextType::class)
+            ->add('pays', TextType::class)
+            ->add('tel', TextType::class)
+            ->add('email', EmailType::class)
+            ->add('dateNaissance', DateType::class, null, [
                 'widget' => 'single_text',
             ])
-            ->add('metier')
+            ->add('metier', TextType::class)
             ->add('societe', EntityType::class, [
                 'class' => Societe::class,
                 'choice_label' => 'id',
             ])
+            ->add('valider', SubmitType::class)
         ;
     }
 
@@ -41,3 +46,10 @@ class ApprenantType extends AbstractType
         ]);
     }
 }
+
+/*
+la place de DateType::class est peut-être celle-là.
+->add('dateNaissance', null, [
+    'widget' => 'single_text',
+] DateType::class,)
+*/

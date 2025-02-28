@@ -16,7 +16,6 @@
         Nb de places restantes : {{ session.nbPlaces  -  session.inscriptions | length }}<br>
     </div>
 
-
     {#
     <div>
         Référent pédagogique: <div>
@@ -39,7 +38,10 @@
 
     {% for encadrement in session.encadrements %}
 
-        <a href="{{ path('show_formateur', {'id' : encadrement.formateur.id}) }}">référent {{ encadrement.typeReferent }}<br>{{ encadrement.formateur.prenom }} {{ encadrement.formateur.nom }} {{ encadrement.formateur.email }} {{ encadrement.formateur.tel }}</a><br>
+    référent {{ encadrement.typeReferent }}<br>
+    <a href="{{ path('show_formateur', {'id' : encadrement.formateur.id}) }}">{{ encadrement.formateur.prenom }} {{ encadrement.formateur.nom }}</a><br>
+    {{ encadrement.formateur.email }}<br>
+    {{ encadrement.formateur.tel }}<br>
         
     {% endfor %}
 
