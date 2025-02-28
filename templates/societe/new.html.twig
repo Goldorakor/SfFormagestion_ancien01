@@ -90,14 +90,30 @@
             </div>
 
             <h3>Responsabilités</h3>
-            <div id="responsabilites">
-                {{ form_widget(formAddSociete.responsabilites) }}
+    
+            <div>
+                {{ form_label(formAddSociete.responsableLegal) }}
+                {{ form_widget(formAddSociete.responsableLegal) }}
+                {{ form_errors(formAddSociete.responsableLegal) }}
             </div>
 
-            <button type="submit" class="btn btn-primary">Enregistrer</button>
+            <div>
+                {{ form_label(formAddSociete.responsableAdministratif) }}
+                {{ form_widget(formAddSociete.responsableAdministratif) }}
+                {{ form_errors(formAddSociete.responsableAdministratif) }}
+            </div>
+
+            <div>
+                {{ form_label(formAddSociete.responsableRH) }}
+                {{ form_widget(formAddSociete.responsableRH) }}
+                {{ form_errors(formAddSociete.responsableRH) }}
+            </div>
+
+
+            {# <button type="submit" class="btn btn-primary">Enregistrer</button>   -> doublon car dans SocieteType, on a déjà "->add('enregistrer', SubmitType::class)"" qui est un champ "submit" #}
+            
         {{ form_end(formAddSociete) }}
 
- 
    
 {% endblock %}
 

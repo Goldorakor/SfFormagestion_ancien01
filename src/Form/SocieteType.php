@@ -3,9 +3,11 @@
 namespace App\Form;
 
 use App\Entity\Societe;
+use App\Entity\Responsable;
 use App\Form\ResponsabiliteType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
@@ -21,7 +23,7 @@ class SocieteType extends AbstractType
                 'label' => 'Raison sociale', // texte qui s'affiche devant le rectangle de saisie
             ])
             ->add('statutJuri', TextType::class, [
-                'label' => 'Statut juridique',
+                'label' => 'Statut juridique', // on ajoute ce libellé pour avoir 'Statut juridique' comme texte devant ce champ du formulaire
             ])
             ->add('adresseSiege', TextType::class, [
                 'label' => 'Rue',
@@ -56,6 +58,8 @@ class SocieteType extends AbstractType
             ->add('numSiret', TextType::class, [
                 'label' => 'Numéro SIRET',
             ])
+
+            /*
             ->add('responsabilites', CollectionType::class, [
                 'entry_type' => ResponsabiliteType::class, // Chaque élément de la collection est un formulaire de type ResponsabiliteType -> Utilisation du formulaire des responsabilités créé précédemment
                 'allow_add' => true,  // Permet d'ajouter des responsabilités dynamiquement
@@ -63,7 +67,39 @@ class SocieteType extends AbstractType
                 'by_reference' => false, // Obligatoire pour une relation bidirectionnelle -> 
                 'prototype' => true, // Permet d'ajouter dynamiquement des éléments avec JS
             ])
-            ->add('Enregistrer', SubmitType::class)
+            */
+
+            // Champ pour le responsable légal
+            ->add('responsableLegal', EntityType::class, [
+                'class' => Responsable::class,
+                //'choice_label' => 'nom',  Affiche le nom du responsable -> on supprime pour qu'il affiche le __toString du responsable
+                'placeholder' => 'Sélectionner un responsable',
+                'mapped' => false, // On ne mappe pas à l'entité Societe directement -> ces champs ne sont pas directement liés à l'entité Societe. Ils seront utilisés pour créer des entrées dans la table Responsabilite
+                'label' => 'Responsable légal',
+                'required' => false // Rendre le champ optionnel car parfois le resp admin n'est pas exigé
+            ])
+
+            // Champ pour le responsable administratif
+            ->add('responsableAdministratif', EntityType::class, [
+                'class' => Responsable::class,
+                //'choice_label' => 'nom',  Affiche le nom du responsable -> on supprime pour qu'il affiche le __toString du responsable
+                'placeholder' => 'Sélectionner un responsable',
+                'mapped' => false,
+                'label' => 'Responsable administratif',
+                'required' => false // Rendre le champ optionnel car parfois le resp admin n'est pas exigé
+            ])
+
+            // Champ pour le responsable RH
+            ->add('responsableRH', EntityType::class, [
+                'class' => Responsable::class,
+                //'choice_label' => 'nom',  Affiche le nom du responsable -> on supprime pour qu'il affiche le __toString du responsable
+                'placeholder' => 'Sélectionner un responsable',
+                'mapped' => false,
+                'label' => 'Responsable RH',
+                'required' => false // Rendre le champ optionnel car parfois le resp RH n'est pas exigé
+            ])
+
+            ->add('enregistrer', SubmitType::class)
         ;
     }
 

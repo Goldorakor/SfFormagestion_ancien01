@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Entity\Societe;
 use App\Form\SocieteType;
+use App\Entity\Responsabilite;
 use App\Repository\SocieteRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -53,11 +54,54 @@ final class SocieteController extends AbstractController
         // bloc qui concerne la soumission
         if ($form->isSubmitted() && $form->isValid()) {
             
-            $societe = $form->getData(); // on récupère les données du formulaire dans notre objet societe
-            
-            $entityManager->persist($societe); // équivaut à la méthode prepare() en PDO
+            $societe = $form->getData(); // on récupère les données du formulaire dans notre objet Societe
 
+
+            // Sauvegarde de la société
+            $entityManager->persist($societe); // équivaut à la méthode prepare() en PDO
+             // $entityManager->flush(); équivaut à la méthode execute() en PDOStatement -> on exécute tout à la fin
+
+
+
+            // Récupération des responsables sélectionnés
+            $responsableLegal = $form->get('responsableLegal')->getData();
+            $responsableAdministratif = $form->get('responsableAdministratif')->getData();
+            $responsableRH = $form->get('responsableRH')->getData();
+
+
+
+            // Création des responsabilités si un responsable est sélectionné
+            if ($responsableLegal) { // vérifie si l'utilisateur a effectivement sélectionné un responsable légal via le formulaire -> si un responsable a été choisi, une nouvelle responsabilité est créée.
+                $responsabiliteLegal = new Responsabilite();
+                $responsabiliteLegal->setSociete($societe);
+                $responsabiliteLegal->setResponsable($responsableLegal);
+                $responsabiliteLegal->setTypeResponsable("légal");
+                $entityManager->persist($responsabiliteLegal); // équivaut à la méthode prepare() en PDO
+            }
+
+            if ($responsableAdministratif) { // vérifie si l'utilisateur a effectivement sélectionné un responsable administratif via le formulaire -> si un responsable a été choisi, une nouvelle responsabilité est créée
+                $responsabiliteAdmin = new Responsabilite();
+                $responsabiliteAdmin->setSociete($societe);
+                $responsabiliteAdmin->setResponsable($responsableAdministratif);
+                $responsabiliteAdmin->setTypeResponsable("administratif");
+                $entityManager->persist($responsabiliteAdmin); // équivaut à la méthode prepare() en PDO
+            }
+
+            if ($responsableRH) { // vérifie si l'utilisateur a effectivement sélectionné un responsable RH via le formulaire -> si un responsable a été choisi, une nouvelle responsabilité est créée
+                $responsabiliteRH = new Responsabilite();
+                $responsabiliteRH->setSociete($societe);
+                $responsabiliteRH->setResponsable($responsableRH);
+                $responsabiliteRH->setTypeResponsable("RH");
+                $entityManager->persist($responsabiliteRH); // équivaut à la méthode prepare() en PDO -> Enregistrer toutes les modifications (societe et responsabilités)
+            }
+
+
+
+            // Enregistrement des responsabilités
             $entityManager->flush(); // équivaut à la méthode execute() en PDOStatement
+
+
+
 
             // redirection vers la liste des societes (si formulaire soumis et formulaire valide)
             return $this->redirectToRoute('app_societe');
