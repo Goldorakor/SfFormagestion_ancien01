@@ -21,7 +21,7 @@ class ResponsableType extends AbstractType
             ->add('tel', TextType::class)
             ->add('email', EmailType::class)
             ->add('fonction', TextType::class)
-            ->add('valider', SubmitType::class)
+            ->add('enregistrer', SubmitType::class)
         ;
     }
 

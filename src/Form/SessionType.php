@@ -22,17 +22,17 @@ class SessionType extends AbstractType
             ->add('titreSession', TextType::class)
             ->add('accroche', TextareaType::class)
             ->add('nbPlaces', IntegerType::class)
-            ->add('dateDebut', DateTimeType::class, null, [
+            ->add('dateDebut', null, [
                 'widget' => 'single_text',
-            ])
-            ->add('dateFin', DateTimeType::class, null, [
+            ], DateTimeType::class)
+            ->add('dateFin', null, [
                 'widget' => 'single_text',
-            ])
+            ], DateTimeType::class)
             ->add('formation', EntityType::class, [
                 'class' => Formation::class,
-                'choice_label' => 'id',
+                'choice_label' => 'nomFormation',
             ])
-            ->add('valider', SubmitType::class)
+            ->add('enregistrer', SubmitType::class)
         ;
     }
 
@@ -48,10 +48,22 @@ class SessionType extends AbstractType
 
 /*
 les places de DateTimeType::class sont peut-être celles-là.
+
 ->add('dateDebut', null, [
     'widget' => 'single_text',
 ], DateTimeType::class)
 ->add('dateFin', null, [
     'widget' => 'single_text',
 ], DateTimeType::class)
+
+
+les anciennes places de DateTimeType::class sont celles-là.
+
+->add('dateDebut', DateTimeType::class, null, [
+    'widget' => 'single_text',
+])
+->add('dateFin', DateTimeType::class, null, [
+     'widget' => 'single_text',
+ ])
+
 */

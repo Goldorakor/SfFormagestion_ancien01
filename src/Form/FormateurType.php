@@ -25,9 +25,9 @@ class FormateurType extends AbstractType
             ->add('statut', TextType::class)
             ->add('societe', EntityType::class, [
                 'class' => Societe::class,
-                'choice_label' => 'id',
+                'choice_label' => 'raisonSociale',
             ])
-            ->add('valider', SubmitType::class)
+            ->add('enregistrer', SubmitType::class)
         ;
     }
 
