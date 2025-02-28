@@ -3,8 +3,10 @@
 namespace App\Controller;
 
 use App\Entity\Session;
+use App\Form\SessionType;
 use App\Repository\SessionRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -26,10 +28,9 @@ final class SessionController extends AbstractController
 
 
 
-
     #[Route('/session/new', name: 'new_session')] // 'new_ession' est un nom cohérent qui décrit bien la fonction
     #[Route('/session/{id}/edit', name: 'edit_session')] // 'edit_ession' est un nom cohérent qui décrit bien la fonction attendue
-    public function new_edit(Session $ession = null, Request $request, EntityManagerInterface $entityManager): Response // pour ajouter un session à notre BDD
+    public function new_edit(Session $session = null, Request $request, EntityManagerInterface $entityManager): Response // pour ajouter un session à notre BDD
     {
         // 1. si pas de session, on crée une nouvelle session (un objet session est bien créé ici) - s'il existe déjà, pas besoin de le créer
         if(!$session) {
