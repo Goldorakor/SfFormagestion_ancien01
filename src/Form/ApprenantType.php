@@ -64,3 +64,6 @@ la place ancienne de DateType::class est celle-là.
             ])
 
 */
+
+
+/* video 03 46 00 -> mise en page des formulaires */

@@ -68,8 +68,10 @@ final class ApprenantController extends AbstractController
         // 2. on crée le formulaire à partir de ApprenantType (on veut ce modèle là bien entendu)
         $form = $this->createForm(ApprenantType::class, $apprenant); // c'est bien la méthode createForm() qui permet de créer le formulaire
 
+        
         // 4. le traitement s'effectue ici ! si le formulaire soumis est correct, on fera l'insertion en BDD
         $form->handleRequest($request);
+        
 
         // bloc qui concerne la soumission
         if ($form->isSubmitted() && $form->isValid()) {
@@ -83,6 +85,8 @@ final class ApprenantController extends AbstractController
             // redirection vers la liste des apprenants (si formulaire soumis et formulaire valide)
             return $this->redirectToRoute('app_apprenant');
         }
+        // fin du bloc
+
 
         // 3. on affiche le formulaire créé dans la page dédiée à cet affichage -> {{ form(formAddApprenant) }} --> affichage par défaut 
         return $this->render('apprenant/new.html.twig', [ // 'apprenant/new.html.twig' -> vue dédiée à l'affichage du formulaire : on crée un nouveau fichier dans le dossier apprenant

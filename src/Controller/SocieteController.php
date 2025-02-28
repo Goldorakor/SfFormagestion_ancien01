@@ -49,6 +49,7 @@ final class SocieteController extends AbstractController
         // 4. le traitement s'effectue ici ! si le formulaire soumis est correct, on fera l'insertion en BDD
         $form->handleRequest($request);
 
+
         // bloc qui concerne la soumission
         if ($form->isSubmitted() && $form->isValid()) {
             
@@ -61,6 +62,8 @@ final class SocieteController extends AbstractController
             // redirection vers la liste des societes (si formulaire soumis et formulaire valide)
             return $this->redirectToRoute('app_societe');
         }
+        // fin du bloc
+        
 
         // 3. on affiche le formulaire créé dans la page dédiée à cet affichage -> {{ form(formAddSociete) }} --> affichage par défaut 
         return $this->render('societe/new.html.twig', [ // 'societe/new.html.twig' -> vue dédiée à l'affichage du formulaire : on crée un nouveau fichier dans le dossier societe

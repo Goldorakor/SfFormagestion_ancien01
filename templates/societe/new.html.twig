@@ -8,7 +8,94 @@
     <h2>Saisissez les informations essentielles de la nouvelle société</h2>
 
 
-     {{ form(formAddSociete) }}
+        {# {{ form(formAddSociete) }} #}
+
+        {{ form_start(formAddSociete) }}
+            <div>
+                {{ form_label(formAddSociete.raisonSociale) }}
+                {{ form_widget(formAddSociete.raisonSociale) }}
+                {{ form_errors(formAddSociete.raisonSociale) }}
+            </div>
+
+            <div>
+                {{ form_label(formAddSociete.statutJuri) }}
+                {{ form_widget(formAddSociete.statutJuri) }}
+                {{ form_errors(formAddSociete.statutJuri) }}
+            </div>
+
+            <div>
+                {{ form_label(formAddSociete.adresseSiege) }}
+                {{ form_widget(formAddSociete.adresseSiege) }}
+                {{ form_errors(formAddSociete.adresseSiege) }}
+            </div>
+
+            <div>
+                {{ form_label(formAddSociete.codePostalSiege) }}
+                {{ form_widget(formAddSociete.codePostalSiege) }}
+                {{ form_errors(formAddSociete.codePostalSiege) }}
+            </div>
+
+            <div>
+                {{ form_label(formAddSociete.villeSiege) }}
+                {{ form_widget(formAddSociete.villeSiege) }}
+                {{ form_errors(formAddSociete.villeSiege) }}
+            </div>
+
+            <div>
+                {{ form_label(formAddSociete.paysSiege) }}
+                {{ form_widget(formAddSociete.paysSiege) }}
+                {{ form_errors(formAddSociete.paysSiege) }}
+            </div>
+
+            <div>
+                {{ form_label(formAddSociete.adresseFac) }}
+                {{ form_widget(formAddSociete.adresseFac) }}
+                {{ form_errors(formAddSociete.adresseFac) }}
+            </div>
+
+            <div>
+                {{ form_label(formAddSociete.codePostalFac) }}
+                {{ form_widget(formAddSociete.codePostalFac) }}
+                {{ form_errors(formAddSociete.codePostalFac) }}
+            </div>
+
+            <div>
+                {{ form_label(formAddSociete.villeFac) }}
+                {{ form_widget(formAddSociete.villeFac) }}
+                {{ form_errors(formAddSociete.villeFac) }}
+            </div>
+
+            <div>
+                {{ form_label(formAddSociete.paysFac) }}
+                {{ form_widget(formAddSociete.paysFac) }}
+                {{ form_errors(formAddSociete.paysFac) }}
+            </div>
+
+            <div>
+                {{ form_label(formAddSociete.tel) }}
+                {{ form_widget(formAddSociete.tel) }}
+                {{ form_errors(formAddSociete.tel) }}
+            </div>
+
+            <div>
+                {{ form_label(formAddSociete.email) }}
+                {{ form_widget(formAddSociete.email) }}
+                {{ form_errors(formAddSociete.email) }}
+            </div>
+
+            <div>
+                {{ form_label(formAddSociete.numSiret) }}
+                {{ form_widget(formAddSociete.numSiret) }}
+                {{ form_errors(formAddSociete.numSiret) }}
+            </div>
+
+            <h3>Responsabilités</h3>
+            <div id="responsabilites">
+                {{ form_widget(formAddSociete.responsabilites) }}
+            </div>
+
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+        {{ form_end(formAddSociete) }}
 
  
    
