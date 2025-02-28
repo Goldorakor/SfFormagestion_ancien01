@@ -10,7 +10,7 @@
 
     <div>
         Type : {{ session.formation.type }}<br>
-        Modalités : {{ session.formation.modalites }}<br>
+        Modalités : en {{ session.formation.modalites }}<br>
         Durée totale : {{ session.formattedDuration }}<br>
         Prix total : {{ session.totalPrice }}<br>{# autre méthode possible : {% set somme = 0 %} {% for inscription in session.inscriptions %}{% set somme = somme + inscription.prix %}{% endfor %}{{ somme }} euros<br> #}
         Nb de places restantes : {{ session.nbPlaces  -  session.inscriptions | length }}<br>
@@ -63,7 +63,11 @@
 
     {% for planification in session.planifications %}
 
-        <a href="{{ path('show_module', {'id' : planification.module.id}) }}">{{ planification.module.nomModule }} {{ planification.module.description }} Durée : {{ planification.formattedDuration02 }} du {{ planification.dateDebut | date("d/m/Y") }} à {{ planification.dateDebut | date("H:i") }} au {{ planification.dateFin | date("d/m/Y") }} à {{ planification.dateFin | date("H:i") }}</a><br>
+        <a href="{{ path('show_module', {'id' : planification.module.id}) }}">{{ planification.module.nomModule }}</a><br>
+            Desription : {{ planification.module.description }}<br>
+            Durée : {{ planification.formattedDuration02 }}<br>
+            
+            {{ planification.datesModule }}<br><br><br> {# ancienne méthode -> du {{ planification.dateDebut | date("d/m/Y") }} à {{ planification.dateDebut | date("H:i") }} au {{ planification.dateFin | date("d/m/Y") }} à {{ planification.dateFin | date("H:i") }}<br> #}
         
     {% endfor %}
 
@@ -83,3 +87,6 @@
  {#
 public function getFormattedDuration()
 #}
+
+
+ {# #}

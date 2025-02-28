@@ -33,7 +33,7 @@ class ApprenantType extends AbstractType
             ->add('metier', TextType::class)
             ->add('societe', EntityType::class, [
                 'class' => Societe::class,
-                'choice_label' => 'raisonSociale',
+                'choice_label' => 'raisonSociale', // si cette ligne est absente, cela renvoie par défaut les infos de la méthode __toString()
             ])
             ->add('enregistrer', SubmitType::class)
         ;
@@ -48,13 +48,17 @@ class ApprenantType extends AbstractType
 }
 
 /*
+
 la place de DateType::class est peut-être celle-là.
 
 ->add('dateNaissance', null, [
     'widget' => 'single_text',
 ], DateType::class)
 
+
+
 la place ancienne de DateType::class est celle-là.
+
 ->add('dateNaissance', DateType::class, null, [
                 'widget' => 'single_text',
             ])

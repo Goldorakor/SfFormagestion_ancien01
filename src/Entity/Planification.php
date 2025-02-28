@@ -94,10 +94,10 @@ class Planification
         return $this;
     }
 
+
     // cette méthode permet de passer d'une durée exprimée en minutes à une durée exprimée en heures et en minutes :
     // $hours est le quotient de la division (intdiv) et $minutes est le reste de la division (% = opérateur modulo)
     // sprintf() est une fonction qui formate une chaîne de caractères : "%d" est un espace réservé qui sera remplacé par un nombre entier et justement les valeurs de $hours et $minutes sont insérées dans ces espaces réservés, dans l'ordre où elles apparaissent après la chaîne.
-    
     public function getFormattedDuration02(): string
     {
         $hours = intdiv($this->duree, 60);
@@ -110,6 +110,13 @@ class Planification
         } else {
             return sprintf("%d minute(s)", $minutes);
         }
+    }
+    
+
+    // cette méthode permet d'afficher le jour et l'heure de début et de fin de chaque module dans une planification
+    public function getDatesModule(): string
+    {
+        return "du ".$this->dateDebut->format('d/m/Y') ." à ". $this->dateDebut->format('H:i')." au ". $this->dateFin->format('d/m/Y')." à ". $this->dateFin->format('H:i');
     }
     
 
