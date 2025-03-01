@@ -4,8 +4,8 @@
 
 {% block body %}
 
-    {% if apprenant is not defined or apprenant is null %}<h1>Créer un apprenant</h1>{% else %}<h1>Modifier un apprenant</h1>{% endif %}
-    {% if apprenant is not defined or apprenant is null %}<h3>Saisissez les informations essentielles du nouvel apprenant</h3>{% else %}<h3>Modifiez les informations essentielles de l'apprenant</h3>{% endif %}
+    {% if not edit %}<h1>Créer un apprenant</h1>{% else %}<h1>Modifier un apprenant</h1>{% endif %} {# dans ApprenantController, on a bien passé la vriable : 'apprenants' => $apprenants #}
+    {% if not edit %}<h3>Saisissez les informations essentielles du nouvel apprenant</h3>{% else %}<h3>Modifiez les informations essentielles de l'apprenant</h3>{% endif %}
     
      {{ form(formAddApprenant) }}
 

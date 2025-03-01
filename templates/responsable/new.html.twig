@@ -4,8 +4,8 @@
 
 {% block body %}
 
-    {% if responsable is not defined or responsable is null %}<h1>Créer un responsable</h1>{% else %}<h1>Modifier un responsable</h1>{% endif %}
-    {% if responsable is not defined or responsable is null %}<h3>Saisissez les informations essentielles du nouveau responsable</h3>{% else %}<h3>Modifiez les informations essentielles du responsable</h3>{% endif %}
+    {% if not edit %}<h1>Créer un responsable</h1>{% else %}<h1>Modifier un responsable</h1>{% endif %}
+    {% if not edit %}<h3>Saisissez les informations essentielles du nouveau responsable</h3>{% else %}<h3>Modifiez les informations essentielles du responsable</h3>{% endif %}
 
      {{ form(formAddResponsable) }}
 

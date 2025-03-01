@@ -4,13 +4,10 @@
 
 {% block body %}
 
-    <h1>Créer une session</h1>
-    <h3>Saisissez les informations essentielles de la nouvelle session</h3>
-
+    {% if not edit %}<h1>Créer une session</h1>{% else %}<h1>Modifier une session</h1>{% endif %} {# dans ApprenantController, on a bien passé la vriable : 'apprenants' => $apprenants #}
+    {% if not edit %}<h3>Saisissez les informations essentielles de la nouvelle session</h3>{% else %}<h3>Modifiez les informations essentielles de la session</h3>{% endif %}
 
      {{ form(formAddSession) }}
-
- 
    
 {% endblock %}
 

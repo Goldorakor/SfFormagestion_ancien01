@@ -25,6 +25,30 @@
         {% if apprenant.sexe == 'F' %}Salariée{% else %}Salarié{% endif %} de la société :{% if apprenant.societe is not null %} {{ apprenant.societe.raisonSociale }}{% else %} non renseigné ou statut de particulier{% endif %}
     </div>
 
+    <h2>Sessions à venir</h2>
+
+    {% for inscription in apprenant.inscriptions %}
+
+    {% if inscription.session.dateDebut > now and inscription.session.dateFin > now %}<a href="{{ path('show_session', {'id' : inscription.session.id}) }}">{{ inscription.session.titreSession }} {{ inscription.session.dateDebut | date("d/m/Y") }} {{ inscription.session.dateFin | date("d/m/Y") }} {{ inscription.session.type }} {{ inscription.session.modalite }} {{ inscription.session.nbPlaces }}</a><br>{% endif %}
+        
+    {% endfor %}
+
+    <h2>Sessions en cours</h2>
+
+    {% for inscription in apprenant.inscriptions %}
+
+    {% if inscription.session.dateDebut <= now and inscription.session.dateFin >= now %}<a href="{{ path('show_session', {'id' : inscription.session.id}) }}">{{ inscription.session.titreSession }} {{ inscription.session.dateDebut | date("d/m/Y") }} {{ inscription.session.dateFin | date("d/m/Y") }} {{ inscription.session.type }} {{ inscription.session.modalite }} {{ inscription.session.nbPlaces }}</a><br>{% endif %}
+        
+    {% endfor %}
+
+    <h2>Sessions terminées</h2>
+
+    {% for inscription in apprenant.inscriptions %}
+
+    {% if inscription.session.dateDebut < now and inscription.session.dateFin < now %}<a href="{{ path('show_session', {'id' : inscription.session.id}) }}">{{ inscription.session.titreSession }} {{ inscription.session.dateDebut | date("d/m/Y") }} {{ inscription.session.dateFin | date("d/m/Y") }} {{ inscription.session.type }} {{ inscription.session.modalite }} {{ inscription.session.nbPlaces }}</a><br>{% endif %}
+        
+    {% endfor %}
+
 
     <div>
         <a class="btn btn-rose" href="{{ path('delete_apprenant', {'id' : apprenant.id}) }}">Supprimer</a> {# bouton pour supprimer l'apprenant' #}

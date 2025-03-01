@@ -4,8 +4,8 @@
 
 {% block body %}
 
-    {% if !formateur %}<h1>Créer un formateur</h1>{% else %}<h1>Modifier un formateur</h1>{% endif %}
-    {% if !formateur %}<h3>Saisissez les informations essentielles du nouveau formateur</h3>{% else %}<h3>Modifiez les informations essentielles du formateur</h3>{% endif %}
+    {% if not edit %}<h1>Créer un formateur</h1>{% else %}<h1>Modifier un formateur</h1>{% endif %}
+    {% if not edit %}<h3>Saisissez les informations essentielles du nouveau formateur</h3>{% else %}<h3>Modifiez les informations essentielles du formateur</h3>{% endif %}
 
      {{ form(formAddFormateur) }}
 
