@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use DateTime;
 use App\Entity\Apprenant;
 use App\Form\ApprenantType;
 use App\Repository\ApprenantRepository;
@@ -93,7 +94,7 @@ final class ApprenantController extends AbstractController
             // 'form' => $form,  on fait passer une variable form qui prend la valeur $form
             // on change le nom pour éviter toute ambiguité 'form' -> 'formAddApprenant' comme expliqué dans new.html.twig
             'formAddApprenant' => $form,
-            'edit' => $apprenant->getId() // comportement booléen
+            'edit' => $apprenant->getId() // comportement booléen -> permet dans la vue de faire la diff entre création d'un apprenant et édition d'un apprenant
         ]);
     }
 
@@ -115,8 +116,11 @@ final class ApprenantController extends AbstractController
     #[Route('/apprenant/{id}', name: 'show_apprenant')]
     public function show(Apprenant $apprenant): Response
     {
+        $now = new DateTime(); // on a besoin de créer cet objet DateTime pour savoir si une session est à venir, en cours ou terminée (repère temporel)
+        
         return $this->render('apprenant/show.html.twig', [
             'apprenant' => $apprenant, // au singulier puisqu'on ne passe qu'un seul objet 'apprenant' et pas une collection d'objets 'apprenant'
+            'now' => $now
         ]);
     }
 }
