@@ -5,7 +5,7 @@
 {% block body %}
 
     <h1>{{ societe.statutJuri | upper }} {{ societe.raisonSociale }}</h1>
-    <h2>{{ societe.email }}</h2>
+    <h3>{{ societe.email }}</h3>
 
 
     <div>
@@ -54,9 +54,9 @@
     </div>
     #}
 
-    <h3>
+    <h2>
         Responsables de l'entreprise :  
-    </h3>
+    </h2>
 
     {% for responsabilite in societe.responsabilites %}
 
@@ -67,7 +67,7 @@
         
     {% endfor %}
 
-    <h3>Salariés de l'entreprise :</h3>
+    <h2>Salariés de l'entreprise :</h2>
 
 
     {# on peut avoir nos 3 conditions puisque en réalité, une société possède soit des apprenants, soit des formateurs, soit personne mais jamais des formateurs et des apprenants mélangés #}

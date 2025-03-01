@@ -5,7 +5,7 @@
 {% block body %}
 
     <h1>{{ session.formation.nomFormation }}</h1>
-    <h2>du {{ session.dateDebut | date("d/m/Y") }} au {{ session.dateFin | date("d/m/Y") }}</h2>
+    <h3>du {{ session.dateDebut | date("d/m/Y") }} au {{ session.dateFin | date("d/m/Y") }}</h3>
 
 
     <div>
@@ -32,9 +32,9 @@
     </div> {{ encadrement.type_referent }}
     #}
 
-    <h3>
+    <h2>
         Formateurs référents de la session :  
-    </h3>
+    </h2>
 
     {% for encadrement in session.encadrements %}
 
@@ -46,9 +46,9 @@
     {% endfor %}
 
 
-    <h3>
+    <h2>
         Apprenants inscrits à la session :  
-    </h3>
+    </h2>
 
     {% for inscription in session.inscriptions %}
 
@@ -57,9 +57,9 @@
     {% endfor %}
 
 
-    <h3>
+    <h2>
         Modules enseignés pendant la session : 
-    </h3>
+    </h2>
 
     {% for planification in session.planifications %}
 

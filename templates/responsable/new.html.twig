@@ -4,14 +4,11 @@
 
 {% block body %}
 
-    <h1>Créer un responsable</h1>
-    <h2>Saisissez les informations essentielles du nouveau responsable</h2>
-
+    {% if responsable is not defined or responsable is null %}<h1>Créer un responsable</h1>{% else %}<h1>Modifier un responsable</h1>{% endif %}
+    {% if responsable is not defined or responsable is null %}<h3>Saisissez les informations essentielles du nouveau responsable</h3>{% else %}<h3>Modifiez les informations essentielles du responsable</h3>{% endif %}
 
      {{ form(formAddResponsable) }}
 
- 
-   
 {% endblock %}
 
 {# {{ form(form) }} -> la fonction form permet de récup le formulaire, le deuxième form est le nom qui provient du controleur : on change ce nom pour éviter les confusions #}
