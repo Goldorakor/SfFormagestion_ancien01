@@ -4,20 +4,20 @@
 
 {% block body %}
 
-    <h1>{{ responsable.prenom }} {{ responsable.nom | upper }}</h1>
-    <h3>{{ responsable.email }}</h3>
+    <h1>{{ responsable.prenom|capitalize }} {{ responsable.nom|upper }}</h1>
+    <h3>{{ responsable.email|lower }}</h3>
 
     <div>
-        Statut : responsable
-        Fonction : {{ responsable.fonction }}
+        Statut : responsable<br>
+        Fonction : {{ responsable.fonction|lower }}
     </div>
 
     <div>
-        Téléphone : {{ responsable.tel }}
-        Sexe : {{ responsable.sexe | replace({'M': 'masculin', 'F': 'féminin'}) }}
+        Téléphone : {{ responsable.tel }}<br>
+        Sexe : {{ responsable.sexe|replace({'M': 'masculin', 'F': 'féminin'}) }}
     </div>
 
-    <h2>Responsabilités</h2>
+    <h2>Responsabilités :</h2>
 
     {% set responsabilites_du_responsable = false %}
 
@@ -31,7 +31,7 @@
                             {{ groupe.societe.raisonSociale }}
                         </th>
                         <th>
-                            {{ groupe.societe.email }}
+                            {{ groupe.societe.email|lower }}
                         </th>
                         <th>
                             {{ groupe.societe.tel }}
@@ -42,7 +42,7 @@
                     {% for responsabilite in groupe.responsabilites %}
                         <tr>
                             <td>
-                                Responsable {{ responsabilite.typeResponsable }}
+                                Responsable {{ responsabilite.typeResponsable|lower }}
                             </td>
                         </tr>
                     {% endfor %}

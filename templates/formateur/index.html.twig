@@ -5,7 +5,7 @@
 {% block body %}
 
     <h1>Liste des formateurs</h1>
-    <h3>Votre annuaire compte {{ formateurs | length }} formateurs répertoriés</h3>
+    <h3>Votre annuaire compte {{ formateurs|length }} formateurs répertoriés</h3>
 
 
 
@@ -38,10 +38,10 @@
                 {% for formateur in formateurs %}
                     <tr>
                         <td>
-                            <a href="{{ path('show_formateur', {'id' : formateur.id}) }}">{{ formateur.prenom }} {{ formateur.nom | upper }}</a>
+                            <a href="{{ path('show_formateur', {'id' : formateur.id}) }}">{{ formateur.prenom|capitalize }} {{ formateur.nom|upper }}</a>
                         </td>
                         <td>
-                            {{ formateur.email }}
+                            {{ formateur.email|lower }}
                         </td>
                         <td>
                             {{ formateur.tel }}

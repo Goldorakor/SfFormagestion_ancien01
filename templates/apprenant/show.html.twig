@@ -4,28 +4,28 @@
 
 {% block body %}
 
-    <h1>{{ apprenant.prenom }} {{ apprenant.nom | upper }}</h1>
-    <h3>{{ apprenant.email }}</h3>
+    <h1>{{ apprenant.prenom|capitalize }} {{ apprenant.nom|upper }}</h1>
+    <h3>{{ apprenant.email|lower }}</h3>
 
 
     <div>
         Statut : {% if apprenant.sexe == 'F' %}apprenante{% else %}apprenant{% endif %}<br>
         Adresse : <div>
             {{ apprenant.adresse }}<br>
-            {{ apprenant.codePostal }} {{ apprenant.ville }}<br>
-            {{ apprenant.pays | upper }}
+            {{ apprenant.codePostal }} {{ apprenant.ville|capitalize }}<br>
+            {{ apprenant.pays|upper }}
         </div>
         Téléphone :{% if apprenant.tel %} {{ apprenant.tel }}{% else %} numéro non renseigné{% endif %}
     </div>
 
     <div>
-        Date de naissance : {{ apprenant.dateNaissance | date("d/m/Y") }}<br>
-        Sexe : {{ apprenant.sexe | replace({'M': 'masculin', 'F': 'féminin'}) }}<br>
-        Profession : {{ apprenant.metier }}<br>
+        Date de naissance : {{ apprenant.dateNaissance|date("d/m/Y") }}<br>
+        Sexe : {{ apprenant.sexe|replace({'M': 'masculin', 'F': 'féminin'}) }}<br>
+        Profession : {{ apprenant.metier|lower }}<br>
         {% if apprenant.sexe == 'F' %}Salariée{% else %}Salarié{% endif %} de la société :{% if apprenant.societe is not null %} {{ apprenant.societe.raisonSociale }}{% else %} non renseigné ou statut de particulier{% endif %}
     </div>
 
-    <h2>Sessions à venir</h2> <!-- pour les 3 sections suivantes, il faut penser à passer la variable $now = new DateTime dans la méthode show_apprenant de l'ApprenantController -->
+    <h2>Sessions à venir :</h2> <!-- pour les 3 sections suivantes, il faut penser à passer la variable $now = new DateTime dans la méthode show_apprenant de l'ApprenantController -->
 
     {% set sessions_a_venir = false %} {# On initialise une variable pour savoir si on a trouvé des sessions à venir #}
 
@@ -60,19 +60,19 @@
                     <tr>
                         <td>
                             <a href="{{ path('show_session', {'id' : inscription.session.id}) }}">{{ inscription.session.titreSession }}<br>
-                            {{ inscription.session.inscriptions | length }} apprenants inscrits sur {{ inscription.session.nbPlaces }} places</a>
+                            {{ inscription.session.inscriptions|length }} apprenants inscrits sur {{ inscription.session.nbPlaces }} places</a>
                         </td>
                         <td>
-                            {{ inscription.session.dateDebut | date("d/m/Y") }}
+                            {{ inscription.session.dateDebut|date("d/m/Y") }}
                         </td>
                         <td>
-                            {{ inscription.session.dateFin | date("d/m/Y") }}
+                            {{ inscription.session.dateFin|date("d/m/Y") }}
                         </td>
                         <td>
-                            {{ inscription.session.formation.type }}
+                            {{ inscription.session.formation.type|upper }}
                         </td>
                         <td>
-                            {{ inscription.session.formation.modalites |capitalize }} <!-- |capitalize pour avoir la première lettre en majuscule -->
+                            {{ inscription.session.formation.modalites|capitalize }} <!-- |capitalize pour avoir la première lettre en majuscule -->
                         </td>
                         <td>
                             {{ inscription.prix }}
@@ -91,7 +91,7 @@
 
 
 
-    <h2>Sessions en cours</h2> <!-- pour les 3 sections suivantes, il faut penser à passer la variable $now = new DateTime dans la méthode show_apprenant de l'ApprenantController -->
+    <h2>Sessions en cours :</h2> <!-- pour les 3 sections suivantes, il faut penser à passer la variable $now = new DateTime dans la méthode show_apprenant de l'ApprenantController -->
 
     {% set sessions_en_cours = false %} {# On initialise une variable pour savoir si on a trouvé des sessions en cours #}
 
@@ -129,16 +129,16 @@
                             {{ inscription.session.inscriptions | length }} apprenants inscrits sur {{ inscription.session.nbPlaces }} places</a>
                         </td>
                         <td>
-                            {{ inscription.session.dateDebut | date("d/m/Y") }}
+                            {{ inscription.session.dateDebut|date("d/m/Y") }}
                         </td>
                         <td>
-                            {{ inscription.session.dateFin | date("d/m/Y") }}
+                            {{ inscription.session.dateFin|date("d/m/Y") }}
                         </td>
                         <td>
-                            {{ inscription.session.formation.type }}
+                            {{ inscription.session.formation.type|upper }}
                         </td>
                         <td>
-                            {{ inscription.session.formation.modalites |capitalize }} <!-- |capitalize pour avoir la première lettre en majuscule -->
+                            {{ inscription.session.formation.modalites|capitalize }} <!-- |capitalize pour avoir la première lettre en majuscule -->
                         </td>
                         <td>
                             {{ inscription.prix }}
@@ -157,7 +157,7 @@
 
 
 
-    <h2>Sessions terminées</h2> <!-- pour les 3 sections suivantes, il faut penser à passer la variable $now = new DateTime dans la méthode show_apprenant de l'ApprenantController -->
+    <h2>Sessions terminées :</h2> <!-- pour les 3 sections suivantes, il faut penser à passer la variable $now = new DateTime dans la méthode show_apprenant de l'ApprenantController -->
 
     {% set sessions_terminees = false %} {# On initialise une variable pour savoir si on a trouvé des sessions terminées #}
 
@@ -195,16 +195,16 @@
                             {{ inscription.session.inscriptions | length }} apprenants inscrits sur {{ inscription.session.nbPlaces }} places</a>
                         </td>
                         <td>
-                            {{ inscription.session.dateDebut | date("d/m/Y") }}
+                            {{ inscription.session.dateDebut|date("d/m/Y") }}
                         </td>
                         <td>
-                            {{ inscription.session.dateFin | date("d/m/Y") }}
+                            {{ inscription.session.dateFin|date("d/m/Y") }}
                         </td>
                         <td>
-                            {{ inscription.session.formation.type }}
+                            {{ inscription.session.formation.type|upper }}
                         </td>
                         <td>
-                            {{ inscription.session.formation.modalites |capitalize }} <!-- |capitalize pour avoir la première lettre en majuscule -->
+                            {{ inscription.session.formation.modalites|capitalize }} <!-- |capitalize pour avoir la première lettre en majuscule -->
                         </td>
                         <td>
                             {{ inscription.prix }}

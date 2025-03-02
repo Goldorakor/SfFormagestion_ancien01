@@ -5,9 +5,9 @@
 {% block body %}
 
     <h1>Liste des responsables</h1>
-    <h3>Votre annuaire compte {{ responsables | length }} intervenants répertoriés</h3>
+    <h3>Votre annuaire compte {{ responsables|length }} intervenants répertoriés</h3>
 
-    {% if responsables | length > 0 %} <!-- dans le contexte PHP classique, on utilise count() pour savoir combien d'éléments existent dans la collection, dans le contexte TWIG, on utilise le filtre length -->
+    {% if responsables|length > 0 %} <!-- dans le contexte PHP classique, on utilise count() pour savoir combien d'éléments existent dans la collection, dans le contexte TWIG, on utilise le filtre length -->
 
         <table>
             <thead>
@@ -33,10 +33,10 @@
                 {% for responsable in responsables %}
                     <tr>
                         <td>
-                            <a href="{{ path('show_responsable', {'id' : responsable.id}) }}">{{ responsable.prenom }} {{ responsable.nom | upper }}</a>
+                            <a href="{{ path('show_responsable', {'id' : responsable.id}) }}">{{ responsable.prenom|capitalize }} {{ responsable.nom|upper }}</a>
                         </td>
                         <td>
-                            {{ responsable.email }}
+                            {{ responsable.email|lower }}
                         </td>
                         <td>
                             {{ responsable.tel }}
