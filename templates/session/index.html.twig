@@ -14,7 +14,7 @@
         
     {% endfor %} #}
 
-    {% if sessions | length > 0 %} <!-- dans le contexte PHP classique, on utilise count() pour savoir combien d'éléments existent dans la collection, dans le contexte TWIG, on utilise le filtre length -->
+    {% if sessions|length > 0 %} <!-- dans le contexte PHP classique, on utilise count() pour savoir combien d'éléments existent dans la collection, dans le contexte TWIG, on utilise le filtre length -->
 
         <table>
             <thead>
@@ -50,19 +50,19 @@
                     <tr>
                         <td>
                             <a href="{{ path('show_session', {'id' : session.id}) }}">{{ session.titreSession }}<br>
-                            nb actuel d'inscrits : {{ session.inscriptions | length }}</a>
+                            {{ session.inscriptions|length }} apprenants inscrits</a>
                         </td>
                         <td>
-                            {{ session.dateDebut | date("d/m/Y") }}
+                            {{ session.dateDebut|date("d/m/Y") }}
                         </td>
                         <td>
-                            {{ session.dateFin | date("d/m/Y") }}
+                            {{ session.dateFin|date("d/m/Y") }}
                         </td>
                         <td>
-                            {{ session.formation.type }}
+                            {{ session.formation.type|upper }}
                         </td>
                         <td>
-                            en {{ session.formation.modalites }}
+                            {{ session.formation.modalites|capitalize }}
                         </td>
                         <td>
                             {{ session.nbPlaces }}

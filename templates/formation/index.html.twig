@@ -7,7 +7,7 @@
     <h1>Formations</h1>
     <h3>Récapitulatif des formations disponibles pour générer des sessions</h3>
 
-    {% if formations | length > 0 %} <!-- dans le contexte PHP classique, on utilise count() pour savoir combien d'éléments existent dans la collection, dans le contexte TWIG, on utilise le filtre length -->
+    {% if formations|length > 0 %} <!-- dans le contexte PHP classique, on utilise count() pour savoir combien d'éléments existent dans la collection, dans le contexte TWIG, on utilise le filtre length -->
 
         <table>
             <thead>
@@ -27,7 +27,7 @@
                             {{ formation.nomFormation }}
                         </td>
                         <td>
-                            {{ formation.dateMaj | date("d/m/Y") }}
+                            {{ formation.dateMaj|date("d/m/Y") }}
                         </td>
                     </tr>
                 {% endfor %}

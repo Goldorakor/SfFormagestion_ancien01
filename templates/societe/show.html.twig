@@ -96,12 +96,12 @@
 
     {# on établit une méthode plus performante qui autorise une société comportant des apprenants et des formateurs #}
 
-    {% set apprenants_trouves = false %} {# On initialise une variable pour savoir si on a trouvé des sessions en cours #}
+    {% set apprenants_trouves = false %} {# On initialise une variable pour savoir si on a trouvé des apprenants #}
 
     {% for apprenant in societe.apprenants %}
 
         {% if apprenant %} {# on vérifie qu'on trouve au moins un apprenant dans la collection d'apprenants de la société #}
-            {% set apprenants_trouves = true %} {# On met la variable à true dès qu'on trouve une session #}
+            {% set apprenants_trouves = true %} {# On met la variable à true dès qu'on trouve un apprenant #}
             <table>
                 <thead>
                     <tr>
@@ -135,12 +135,12 @@
         
     {% endfor %}
 
-    {% set formateurs_trouves = false %} {# On initialise une variable pour savoir si on a trouvé des sessions en cours #}
+    {% set formateurs_trouves = false %} {# On initialise une variable pour savoir si on a trouvé des formateurs #}
 
     {% for formateur in societe.formateurs %}
 
         {% if formateur %} {# on vérifie qu'on trouve au moins un formateur dans la collection de formateurs de la société #}
-            {% set formateurs_trouves = true %} {# On met la variable à true dès qu'on trouve une session #}
+            {% set formateurs_trouves = true %} {# On met la variable à true dès qu'on trouve un formateur #}
             <table>
                 <thead>
                     <tr>

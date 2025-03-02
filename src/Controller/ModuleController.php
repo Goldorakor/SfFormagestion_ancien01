@@ -26,6 +26,7 @@ final class ModuleController extends AbstractController
     }
 
 
+    /*
     #[Route('/module/new', name: 'new_module')] // 'new_module' est un nom cohérent qui décrit bien la fonction
     #[Route('/module/{id}/edit', name: 'edit_module')] // 'edit_module' est un nom cohérent qui décrit bien la fonction attendue
     public function new_edit(Module $module = null, Request $request, EntityManagerInterface $entityManager): Response // pour ajouter un module à notre BDD
@@ -74,10 +75,11 @@ final class ModuleController extends AbstractController
 
         return $this->redirectToRoute('app_module'); // après une suppression, on redirige vers la liste des modules
     }
+    */
 
 
 
-    
+    // on a besoin de cette méthode pour afficher correctement certaines informations dans la vue de détails d'une session
     #[Route('/module/{id}', name: 'show_module')]
     public function show(Module $module): Response
     {
@@ -85,10 +87,6 @@ final class ModuleController extends AbstractController
             'module' => $module, // au singulier puisqu'on ne passe qu'un seul objet 'module' et pas une collection d'objets 'module'
         ]);
     }
+
+    
 }
-
-
-
-
-
-

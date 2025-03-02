@@ -26,7 +26,7 @@
     {% for encadrement in formateur.encadrements %}
 
         {% if encadrement.session.dateDebut > now and encadrement.session.dateFin > now %}
-            {% set sessions_a_venir = true %} {# On met la variable à true dès qu'on trouve une session #}
+            {% set sessions_a_venir = true %} {# On met la variable à true dès qu'on trouve une session à venir #}
             <table>
                 <thead>
                     <tr>
@@ -85,14 +85,14 @@
 
 
 
-    <h2>Sessions en cours :</h2> <!-- pour les 3 sections suivantes, il faut penser à passer la variable $now = new DateTime dans la méthode show_apprenant de l'ApprenantController -->
+    <h2>Sessions en cours :</h2> <!-- pour les 3 sections suivantes, il faut penser à passer la variable $now = new DateTime dans la méthode show_formateur du FormateurController -->
 
     {% set sessions_en_cours = false %} {# On initialise une variable pour savoir si on a trouvé des sessions en cours #}
 
     {% for encadrement in formateur.encadrements %}
 
         {% if encadrement.session.dateDebut <= now and encadrement.session.dateFin >= now %} {# on vérifie qu'on trouve au moins un encadrement de ce formateur, avec les bonnes dates de début et de fin #}
-            {% set sessions_en_cours = true %} {# On met la variable à true dès qu'on trouve une session #}
+            {% set sessions_en_cours = true %} {# On met la variable à true dès qu'on trouve une session en cours #}
             <table>
                 <thead>
                     <tr>
@@ -151,14 +151,14 @@
 
 
 
-    <h2>Sessions terminées :</h2> <!-- pour les 3 sections suivantes, il faut penser à passer la variable $now = new DateTime dans la méthode show_apprenant de l'ApprenantController -->
+    <h2>Sessions terminées :</h2> <!-- pour les 3 sections suivantes, il faut penser à passer la variable $now = new DateTime dans la méthode show_formateur du FormateurController -->
 
     {% set sessions_terminees = false %} {# On initialise une variable pour savoir si on a trouvé des sessions terminées #}
 
     {% for encadrement in formateur.encadrements %}
 
         {% if encadrement.session.dateDebut < now and encadrement.session.dateFin < now %}
-            {% set sessions_terminees = true %} {# On met la variable à true dès qu'on trouve une session #}
+            {% set sessions_terminees = true %} {# On met la variable à true dès qu'on trouve une session terminée #}
             <table>
                 <thead>
                     <tr>
