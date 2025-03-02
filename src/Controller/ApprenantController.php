@@ -116,7 +116,7 @@ final class ApprenantController extends AbstractController
     #[Route('/apprenant/{id}', name: 'show_apprenant')]
     public function show(Apprenant $apprenant): Response
     {
-        $now = new DateTime(); // on a besoin de créer cet objet DateTime pour savoir si une session est à venir, en cours ou terminée (repère temporel)
+        $now = new DateTime(); // on a besoin de créer cet objet DateTime pour savoir si une session est à venir, en cours ou terminée dans la vue de détails de l'apprenant (repère temporel)
         
         return $this->render('apprenant/show.html.twig', [
             'apprenant' => $apprenant, // au singulier puisqu'on ne passe qu'un seul objet 'apprenant' et pas une collection d'objets 'apprenant'
@@ -124,7 +124,5 @@ final class ApprenantController extends AbstractController
         ]);
     }
 }
-
-
 
 // fetching : parcours de la BDD

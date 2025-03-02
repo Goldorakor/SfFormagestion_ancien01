@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use DateTime;
 use App\Entity\Formateur;
 use App\Form\FormateurType;
 use App\Repository\FormateurRepository;
@@ -85,11 +86,12 @@ final class FormateurController extends AbstractController
     #[Route('/formateur/{id}', name: 'show_formateur')]
     public function show(Formateur $formateur): Response
     {
+        $now = new DateTime(); // on a besoin de créer cet objet DateTime pour savoir si une session est à venir, en cours ou terminée dans la vue de détails de l'apprenant (repère temporel)
+        
         return $this->render('formateur/show.html.twig', [
             'formateur' => $formateur,
+            'now' => $now
         ]);
     }
 
 }
-
-
