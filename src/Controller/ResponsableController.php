@@ -65,7 +65,7 @@ final class ResponsableController extends AbstractController
             // 'form' => $form,  on fait passer une variable form qui prend la valeur $form
             // on change le nom pour éviter toute ambiguité 'form' -> 'formAddResponsable' comme expliqué dans new.html.twig
             'formAddResponsable' => $form,
-            'edit' => $responsable->getId() // comportement booléen
+            'edit' => $responsable->getId(), // comportement booléen
         ]);
     }
 
@@ -85,12 +85,45 @@ final class ResponsableController extends AbstractController
     #[Route('/responsable/{id}', name: 'show_responsable')]
     public function show(Responsable $responsable): Response
     {
+       
+        // on crée un tableau vide, pour y ranger les responsabilités par société -> on ne veut pas une simple liste mais trier les responsabilités en fonction des sociétés (on fait des groupes)
+        $responsabilitesParSociete = [];
+
+        // On parcourt toutes les responsabilités du responsable
+        foreach ($responsable->getResponsabilites() as $responsabilite) { // $responsable->getResponsabilites() retourne la collection de responsabilités du responsable. On boucle sur chaque responsabilité
+            $societe = $responsabilite->getSociete(); // On récupère l’objet 'Societe' correspondant à la responsabilité en cours (chaque responsabilité est liée à une société)
+
+            // On regroupe par société
+            $responsabilitesParSociete[$societe->getId()]['societe'] = $societe; // On stocke l’objet société sous la clé correspondant à son id -> on ne crée qu’une seule entrée par société.
+            $responsabilitesParSociete[$societe->getId()]['responsabilites'][] = $responsabilite; // On ajoute la responsabilité actuelle dans le tableau responsabilites associé à la société -> toutes les responsabilités d'une même société sont stockées ensemble. 
+        }
+        
+        
         return $this->render('responsable/show.html.twig', [
             'responsable' => $responsable,
+            'responsabilitesParSociete' => $responsabilitesParSociete, // besoin de passer cette variable -> pour afficher les responsabilités d'un responsable, organisées par société. Le tableau $responsabilitesParSociete contenant les responsabilités organisées par société.
         ]);
     }
 }
 
 
 
-
+/*
+IMPORTANT
+Le tableau $responsabilitesParSociete a cette structure :
+[
+    1 => [
+        'societe' => Societe { id: 1, raisonSociale: "Société A" },
+        'responsabilites' => [
+            Responsabilite { typeResponsable: "Légal" },
+            Responsabilite { typeResponsable: "Administratif" },
+        ]
+    ],
+    2 => [
+        'societe' => Societe { id: 2, raisonSociale: "Société B" },
+        'responsabilites' => [
+            Responsabilite { typeResponsable: "RH" },
+        ]
+    ]
+]
+    */

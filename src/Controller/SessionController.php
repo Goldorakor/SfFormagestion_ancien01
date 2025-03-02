@@ -64,7 +64,7 @@ final class SessionController extends AbstractController
             // 'form' => $form,  on fait passer une variable form qui prend la valeur $form
             // on change le nom pour éviter toute ambiguité 'form' -> 'formAddSession' comme expliqué dans new.html.twig
             'formAddSession' => $form,
-            'edit' => $session->getId() // comportement booléen
+            'edit' => $session->getId(), // comportement booléen
         ]);
     }
 

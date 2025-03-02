@@ -91,7 +91,7 @@
 
     {% for encadrement in formateur.encadrements %}
 
-        {% if encadrement.session.dateDebut <= now and encadrement.session.dateFin >= now %}
+        {% if encadrement.session.dateDebut <= now and encadrement.session.dateFin >= now %} {# on vérifie qu'on trouve au moins un encadrement de ce formateur, avec les bonnes dates de début et de fin #}
             {% set sessions_en_cours = true %} {# On met la variable à true dès qu'on trouve une session #}
             <table>
                 <thead>

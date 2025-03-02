@@ -59,7 +59,7 @@ final class ModuleController extends AbstractController
             // 'form' => $form,  on fait passer une variable form qui prend la valeur $form
             // on change le nom pour éviter toute ambiguité 'form' -> 'formAddModule' comme expliqué dans new.html.twig
             'formAddModule' => $form,
-            'edit' => $module->getId() // comportement booléen
+            'edit' => $module->getId(), // comportement booléen
         ]);
     }
 

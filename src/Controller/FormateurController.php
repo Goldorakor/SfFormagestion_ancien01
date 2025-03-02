@@ -90,7 +90,7 @@ final class FormateurController extends AbstractController
         
         return $this->render('formateur/show.html.twig', [
             'formateur' => $formateur,
-            'now' => $now
+            'now' => $now,
         ]);
     }
 

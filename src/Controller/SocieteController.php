@@ -114,7 +114,7 @@ final class SocieteController extends AbstractController
             // 'form' => $form,  on fait passer une variable form qui prend la valeur $form
             // on change le nom pour éviter toute ambiguité 'form' -> 'formAddSociete' comme expliqué dans new.html.twig
             'formAddSociete' => $form,
-            'edit' => $societe->getId() // comportement booléen
+            'edit' => $societe->getId(), // comportement booléen
         ]);
     }
 
