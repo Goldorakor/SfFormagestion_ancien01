@@ -8,8 +8,8 @@
     <h3>du {{ session.dateDebut|date("d/m/Y") }} au {{ session.dateFin|date("d/m/Y") }}</h3>
 
     <div>
-        Type : {{ session.formation.type|capitalize }}<br>
-        Modalité : en {{ session.formation.modalites|capitalize }}<br>
+        Type : {{ session.formation.type|upper }}<br>
+        Modalité : en {{ session.formation.modalites|lower }}<br>
         Durée totale : {{ session.formattedDuration }}<br>
         Prix total : {{ session.totalPrice }}<br>{# autre méthode possible : {% set somme = 0 %} {% for inscription in session.inscriptions %}{% set somme = somme + inscription.prix %}{% endfor %}{{ somme }} euros<br> #}
         Nb de places restantes : {{ session.nbPlaces  -  session.inscriptions|length }}<br>

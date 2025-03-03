@@ -9,7 +9,18 @@
 
         {# {{ form(formAddSociete) }} #}
 
+        
+
         {{ form_start(formAddSociete) }}
+
+            <h2>Identité de la société</h2>
+
+            <div>
+                {{ form_label(formAddSociete.statutJuri) }}
+                {{ form_widget(formAddSociete.statutJuri) }}
+                {{ form_errors(formAddSociete.statutJuri) }}
+            </div>
+            
             <div>
                 {{ form_label(formAddSociete.raisonSociale) }}
                 {{ form_widget(formAddSociete.raisonSociale) }}
@@ -17,10 +28,28 @@
             </div>
 
             <div>
-                {{ form_label(formAddSociete.statutJuri) }}
-                {{ form_widget(formAddSociete.statutJuri) }}
-                {{ form_errors(formAddSociete.statutJuri) }}
+                {{ form_label(formAddSociete.numSiret) }}
+                {{ form_widget(formAddSociete.numSiret) }}
+                {{ form_errors(formAddSociete.numSiret) }}
             </div>
+
+
+            <h2>Informations de contact</h2>
+
+            <div>
+                {{ form_label(formAddSociete.tel) }}
+                {{ form_widget(formAddSociete.tel) }}
+                {{ form_errors(formAddSociete.tel) }}
+            </div>
+
+            <div>
+                {{ form_label(formAddSociete.email) }}
+                {{ form_widget(formAddSociete.email) }}
+                {{ form_errors(formAddSociete.email) }}
+            </div>
+
+
+            <h2>Adresse postale du siège social</h2>
 
             <div>
                 {{ form_label(formAddSociete.adresseSiege) }}
@@ -46,6 +75,9 @@
                 {{ form_errors(formAddSociete.paysSiege) }}
             </div>
 
+
+            <h2>Adresse postale de facturation</h2>
+
             <div>
                 {{ form_label(formAddSociete.adresseFac) }}
                 {{ form_widget(formAddSociete.adresseFac) }}
@@ -70,25 +102,8 @@
                 {{ form_errors(formAddSociete.paysFac) }}
             </div>
 
-            <div>
-                {{ form_label(formAddSociete.tel) }}
-                {{ form_widget(formAddSociete.tel) }}
-                {{ form_errors(formAddSociete.tel) }}
-            </div>
 
-            <div>
-                {{ form_label(formAddSociete.email) }}
-                {{ form_widget(formAddSociete.email) }}
-                {{ form_errors(formAddSociete.email) }}
-            </div>
-
-            <div>
-                {{ form_label(formAddSociete.numSiret) }}
-                {{ form_widget(formAddSociete.numSiret) }}
-                {{ form_errors(formAddSociete.numSiret) }}
-            </div>
-
-            <h3>Responsabilités</h3>
+            <h2>Contacts</h2>
     
             <div>
                 {{ form_label(formAddSociete.responsableLegal) }}
@@ -109,8 +124,11 @@
             </div>
 
             {# <button type="submit" class="btn btn-primary">Enregistrer</button>   -> doublon car dans SocieteType, on a déjà "->add('enregistrer', SubmitType::class)"" qui est un champ "submit" #}
-            
-        {{ form_end(formAddSociete) }}
+   
+            <div>
+                {{ form_end(formAddSociete) }}
+                <a class="btn btn-rose" href="{{ path('app_societe') }}">Quitter</a> {# bouton pour retourner à la liste des sociétés #}
+            </div>
 
 {% endblock %}
 

@@ -20,7 +20,7 @@ class SocieteType extends AbstractType
     {
         $builder
             ->add('raisonSociale', TextType::class, [
-                'label' => 'Raison sociale', // texte qui s'affiche devant le rectangle de saisie
+                'label' => 'Nom de la société', // texte qui s'affiche devant le rectangle de saisie
             ])
             ->add('statutJuri', TextType::class, [
                 'label' => 'Statut juridique', // on ajoute ce libellé pour avoir 'Statut juridique' comme texte devant ce champ du formulaire
